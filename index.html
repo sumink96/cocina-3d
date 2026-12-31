@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cocina en 3D | Jhon’s Wood</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Gire la cocina, abra las puertas, cambie los acabados y camine por ella.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cocina en 3D | Jhon’s Wood">
+<meta property="og:description" content="Gire la cocina, abra las puertas, cambie los acabados y camine por ella.">
+<meta property="og:url" content="https://sumink96.github.io/cocina-3d/">
+<meta property="og:image" content="https://sumink96.github.io/cocina-3d/vista.jpg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#2b2623;--suave:#5f5751;--placa:#fbfaf8;--raya:#2b262322;--fondo:#dedad5;--marca:#c4552b;color-scheme:light}
+:root.noche{--tinta:#f6efe8;--suave:#c3b7ab;--placa:#2a2420;--raya:#f6efe826;--fondo:#15110e;--marca:#ff9a5c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:500 15px/1.35 "Instrument Sans",system-ui,sans-serif;overflow:hidden;transition:background .8s,color .8s}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+header{position:fixed;left:24px;top:20px;pointer-events:none;max-width:min(420px,calc(100% - 48px))}
+h1{font-weight:600;font-size:clamp(24px,3.2vw,36px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--suave);transition:color .8s,opacity .5s}
+#panel{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));background:var(--placa);border-radius:18px;padding:6px;box-shadow:0 10px 40px #0003;transition:background .8s,transform .6s cubic-bezier(.2,.8,.2,1)}
+[role=tablist]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+[role=tab]{color:var(--suave)}[role=tab][aria-selected=true]{background:var(--raya);color:var(--tinta)}
+[role=tabpanel]{padding:8px 8px 12px}[hidden]{display:none!important}
+.fila{display:flex;gap:6px;flex-wrap:wrap}.fila button{flex:1 1 auto;border:1px solid var(--raya)}
+.fila button[aria-pressed=true]{background:var(--tinta);color:var(--placa);border-color:var(--tinta)}
+.luces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.luces button{display:grid;justify-items:center;align-content:center;gap:7px;min-height:66px;padding:6px 4px;line-height:1.15;font-size:13px;border:1px solid var(--raya);color:var(--suave)}
+.luces i{width:16px;height:16px;border-radius:50%;border:2px solid var(--suave);transition:.25s}
+.luces [aria-pressed=true]{color:var(--tinta)}.luces [aria-pressed=true] i{background:var(--c);border-color:var(--c);box-shadow:0 0 0 1px var(--raya),0 0 14px 3px var(--c)}
+.acab{display:grid;gap:4px}.acab>div{display:grid;grid-template-columns:112px 1fr;align-items:center}
+.mues{display:flex;gap:2px;align-items:center}.mues button{width:44px;padding:6px;flex:none}.mues i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);background-size:cover;box-shadow:inset 0 0 0 1px #0002}
+.mues [aria-pressed=true] i{box-shadow:0 0 0 2px var(--placa),0 0 0 4px var(--tinta)}.mues span{margin-left:8px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.des{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:10px;padding:0 4px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--marca)}
+#entrar{width:100%;margin-bottom:6px;background:var(--marca);color:#fff;font-weight:600;min-height:48px}.noche #entrar{color:#2a1408}
+#cuerpo{display:none;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:8px;padding-left:4px}.persona #cuerpo{display:grid}#cuerpo label{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;white-space:nowrap}#mide{font-variant-numeric:tabular-nums}
+.persona #panel.plegado [role=tabpanel]{display:none}.persona .des,.persona #pista{display:none}
+.llegando #panel{transform:translate(-50%,calc(100% + 40px))}
+h1{transition:opacity .8s}.llegando h1{opacity:0}
+#cotas{position:fixed;inset:0;pointer-events:none;overflow:hidden}#cotas span{position:absolute;left:0;top:0;background:#c4552b;color:#fff;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}#cotas i{font-style:normal}#cotas .sup{background:#5f5751;font-weight:500}
+#parpados{position:fixed;inset:0;visibility:hidden;pointer-events:none}
+#guia{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 32px);text-align:center;background:var(--placa);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .4s}
+#nombre{position:fixed;left:0;top:0;background:var(--tinta);color:var(--placa);padding:5px 10px;border-radius:8px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
+#carga{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--fondo);transition:opacity .7s;padding:24px}
+#carga div{width:200px;height:4px;border-radius:4px;background:var(--raya);overflow:hidden;margin:auto}#carga b{display:block;height:100%;width:0;background:var(--marca);transition:width .3s}
+@media(max-width:560px){#cotas i{display:none}#cotas span{font-size:12px;padding:3px 5px}header{left:16px;top:16px}header p{font-size:14px}.luces{gap:4px}.luces button{font-size:13px;padding:6px 1px}.acab>div{grid-template-columns:86px 1fr}.mues span{display:none}.persona #cuerpo{grid-template-columns:1fr;gap:8px;padding:0}button{padding:0 8px}#vistas{gap:4px}#vistas button{padding:0 3px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#aviso{position:fixed;left:0;right:0;bottom:2px;margin:0;text-align:center;font-size:11px;line-height:1.2;color:var(--suave);pointer-events:none}
+</style></head><body>
+<canvas id="lienzo" tabindex="0" aria-label="Maqueta 3D de la cocina. Arrastre para girar, toque un mueble para abrirlo."></canvas>
+<div id="cotas" hidden></div>
+<div id="parpados"></div>
+<header><h1>Jhon’s Wood</h1><p id="pista">Arrastre para girar. Toque puertas, cajones, nevera, estufa o lavadora.</p></header>
+<section id="panel" aria-label="Controles">
+ <div role="tabpanel" id="p-vistas" aria-labelledby="t-vistas"><button id="entrar">Entrar a la cocina</button><div class="fila" id="vistas"></div><div id="cuerpo"><label for="estatura"><span id="mide">Estatura 1,65 m</span><input id="estatura" type="range" min="110" max="200" value="165"></label><div class="fila"><button id="parpadeo" aria-pressed="true">Parpadeo</button><button id="sonido" aria-pressed="true">Sonido</button></div></div></div>
+ <div role="tabpanel" id="p-luces" aria-labelledby="t-luces" hidden><div class="fila" id="escenas"></div><div class="luces" id="luces"></div></div>
+ <div role="tabpanel" id="p-acab" aria-labelledby="t-acab" hidden><div class="acab" id="acab"></div></div>
+ <div role="tabpanel" id="p-piezas" aria-labelledby="t-piezas" hidden><div class="fila"><button id="abrir" aria-pressed="false">Abrir todo</button><button id="agua" aria-pressed="false">Grifo</button><button id="fuego" aria-pressed="false">Estufa</button><button id="lavar" aria-pressed="false">Lavadora</button><button id="medidas" aria-pressed="false">Medidas</button></div><label class="des" for="desarmar"><span>Desarmar</span><input id="desarmar" type="range" min="0" max="100" value="0"></label></div>
+ <div role="tablist"><button role="tab" id="t-vistas" aria-controls="p-vistas" aria-selected="true">Vistas</button><button role="tab" id="t-luces" aria-controls="p-luces" aria-selected="false" tabindex="-1">Luces</button><button role="tab" id="t-acab" aria-controls="p-acab" aria-selected="false" tabindex="-1">Acabados</button><button role="tab" id="t-piezas" aria-controls="p-piezas" aria-selected="false" tabindex="-1">Piezas</button></div>
+</section>
+<p id="aviso">Medidas aproximadas. No usar para fabricar.</p>
+<p id="guia" role="status"></p>
+<div id="nombre" role="status"></div>
+<div id="carga"><span id="cargatxt">Encendiendo la cocina…</span><div><b id="barra"></b></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./app.js?v=8"></script>
+</body></html>
